@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By Gabs Nails | Site catálogo</title>
+<meta name="claude:search" content="Site de uma página rolável, catálogo de um studio de nail designer em Praia Grande. Mostra trabalhos, regras de agendamento, tabela de valores, formas de pagamento, endereço e botões para WhatsApp, Instagram e Google Maps. Visual em rosa, vermelho listrado e preto, com foto do studio no topo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Bootzy;src:url(bootzy.woff2) format("woff2");font-display:swap}
+:root{--rosa:#F4BDD5;--verm:#B03029;--verm2:#9A2520;--preto:#141414;--cinza:#E6E3E4;--cimento:#8C8C8C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Bootzy,Arial,sans-serif;color:var(--preto);background:#fff;text-transform:uppercase;letter-spacing:.01em;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.ad{font-family:'Antic Didone',Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:-.04em}
+.ni{font-family:'New Icon Script','Pinyon Script','Brush Script MT',cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.85em;line-height:.5}
+:root{--m:clamp(24px,6vw,64px)}
+.wrap{max-width:calc(1040px + 2*var(--m));margin:0 auto;padding:0 var(--m);position:relative}
+section{overflow:hidden}
+.st{position:absolute;z-index:3;pointer-events:none;animation:flut 5s ease-in-out infinite}
+.st.v{color:var(--verm)}.st.r{color:var(--rosa)}.st.b{color:#fff}
+
+/* menu */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--preto)}
+nav .in{max-width:calc(1040px + 2*var(--m));margin:0 auto;padding:10px var(--m);display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav .in .pill:first-child{margin-left:auto}
+nav .in .pill:last-child{margin-right:auto}
+.logofix{position:fixed;left:max(14px,calc(var(--m)*.4));bottom:14px;z-index:30;width:clamp(66px,9vw,110px);opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .4s,transform .4s}
+.logofix.on{opacity:1;transform:none;pointer-events:auto}
+.logofix img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.logofix:hover{transform:scale(1.08) rotate(-3deg)}
+.pill{flex:none;border:2px solid var(--preto);border-radius:999px;padding:7px 14px;font-size:13px;text-decoration:none;background:#fff;white-space:nowrap;transition:background .15s}
+.pill:hover{background:var(--rosa)}
+
+/* capa */
+.hero{position:relative;background:var(--preto);overflow:hidden}
+.car{position:relative;height:calc(clamp(460px,50vw,980px) + 44px);padding-bottom:0;background:var(--preto);overflow:hidden}
+.tr{display:flex;height:100%;transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.sl{flex:0 0 100%;height:100%;display:flex;overflow:hidden}
+.sl.wall{background:url(parede.jpg) center 48%/cover no-repeat}
+.sl img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;object-position:center 88%;display:block;border-left:4px solid var(--preto)}
+.sl img:first-child{border-left:0}
+.slide{display:none;position:absolute;left:0;right:0;top:0;bottom:44px;opacity:0;transition:opacity .6s ease;pointer-events:none;overflow:hidden}
+.slide.on{opacity:1;pointer-events:auto}
+.slide::before{content:"";position:absolute;left:-30px;right:-30px;top:-30px;bottom:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.55)}
+.slide.s1::before{background-image:url(parede.jpg)}
+.slide.s2::before{background-image:url(unhas1.jpg)}
+.slide.s3::before{background-image:url(unhas2.jpg)}
+.slide.s4::before{background-image:url(unhas3.jpg)}
+.slide img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.sb{all:unset;box-sizing:border-box;position:absolute;top:calc(50% - 22px);z-index:5;width:48px;height:48px;border-radius:50%;background:var(--rosa);border:2px solid var(--preto);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.sb:hover{background:#fff;transform:scale(1.1)}
+.sb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sb svg{width:22px;height:22px}
+.sb.ant{left:max(12px,calc(var(--m)*.5))}
+.sb.prox{right:max(12px,calc(var(--m)*.5))}
+.pts{position:absolute;left:0;right:0;bottom:62px;z-index:5;display:flex;justify-content:center;gap:8px}
+.pts i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);border:1px solid var(--preto);cursor:pointer;transition:background .2s,transform .2s}
+.pts i.on{background:var(--rosa);transform:scale(1.3)}
+.faixa{position:relative;margin-top:-44px;border-radius:44px 44px 0 0;background:repeating-linear-gradient(90deg,var(--verm) 0 60px,var(--verm2) 60px 120px);box-shadow:0 -10px 24px rgba(20,20,20,.28);color:#fff;text-align:center;padding:96px var(--m) 76px}
+.faixa h1{font-size:clamp(50px,11vw,112px);line-height:1.1;font-weight:400;padding:0 12px}
+.faixa p{font-size:clamp(14px,2.4vw,20px);margin-top:14px}
+.btn{display:inline-block;margin-top:30px;background:var(--rosa);color:var(--preto);border:2px dashed var(--preto);padding:18px 30px;font-size:clamp(16px,2.6vw,22px);text-decoration:underline;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.estrela{position:absolute;width:34px;height:34px;color:var(--rosa);pointer-events:none}
+
+/* seções */
+section{padding:72px 0}
+h2{font-size:clamp(34px,7vw,64px);line-height:1.15;font-weight:400;margin-bottom:32px}
+.cinza{background:var(--cinza)}
+.cimento{background:radial-gradient(ellipse at 20% 10%,#a3a3a3,transparent 60%),radial-gradient(ellipse at 80% 90%,#7a7a7a,transparent 55%),#8f8f8f}
+.vermelho{background:repeating-linear-gradient(90deg,var(--verm) 0 60px,var(--verm2) 60px 120px);color:#fff}
+
+/* trabalhos */
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start;max-width:760px;margin:0 auto}
+.galeria img{width:100%;height:auto;border:5px solid var(--preto);display:block;background:#fff}
+.centro{text-align:center;margin-top:36px}
+.btn.rosa{margin-top:0}
+
+/* regras */
+.caixa{border:0;background:transparent;padding:0}
+.regras{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rc{background:#fff;padding:18px 20px;border:0;border-radius:20px;box-shadow:0 10px 24px rgba(20,20,20,.22)}
+.rc .t{display:flex;align-items:center;gap:10px;color:var(--verm);font-size:21px;line-height:1.15}
+.rc svg{flex:none;width:30px;height:30px}
+.rc p{margin-top:8px;font-size:15px;line-height:1.35;text-transform:none;font-family:Arial,sans-serif;color:var(--preto)}
+
+/* valores */
+.valores{position:relative;background:#222 url(unhas2.jpg) center/cover;isolation:isolate}
+.valores:before{content:"";position:absolute;inset:0;background:rgba(10,10,10,.62);backdrop-filter:blur(6px);z-index:-1}
+.valores h2{color:#fff}
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plano{padding:26px;border:3px dashed var(--preto)}
+.plano.v{background:var(--verm);color:#fff;border-color:#fff}
+.plano.r{background:var(--rosa)}
+.plano h3{font-size:34px;font-weight:400;margin-bottom:14px}
+.linha{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:2px dotted currentColor;font-size:22px}
+.linha b{font-weight:400;font-size:26px}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.ex{background:#fff;border:3px dashed var(--preto);padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:130px}
+.ex span{font-size:17px;line-height:1.2}
+.preco{align-self:flex-start;background:var(--rosa);border:2px solid var(--preto);border-radius:999px;padding:6px 16px;font-size:24px}
+.nota{text-align:center;margin-top:18px;background:#E6E3E4;border:3px dashed var(--preto);padding:20px;font-family:Arial,sans-serif;text-transform:none;font-size:16px;line-height:1.45}
+
+/* pagamento */
+.pag{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cx{border:3px dashed var(--preto);background:#fff;color:var(--preto);padding:26px}
+.cx h3{font-size:30px;font-weight:400;margin-bottom:16px}
+.chips{display:flex;gap:10px}
+.chips span{flex:1;text-align:center;background:var(--rosa);border:2px solid var(--preto);border-radius:999px;padding:10px;font-size:20px}
+.cx p.n{margin-top:16px;font-family:Arial,sans-serif;text-transform:none;font-size:16px;line-height:1.4}
+.end{background:var(--rosa)}
+.end .rua{font-size:30px;line-height:1.1}
+.end .cid{font-size:20px;margin-top:6px}
+.end .btn{margin-top:20px;background:#fff;font-size:18px;padding:14px 22px}
+.cta{margin-top:18px;text-align:center;background:#fff;color:var(--preto);border:3px dashed var(--preto);padding:36px 20px}
+.cta h3{font-size:clamp(28px,5vw,46px);font-weight:400}
+
+footer{background:var(--preto);color:#fff;text-align:center;padding:44px var(--m) 52px}
+footer img{height:90px;width:auto}
+footer a{display:block;margin-top:10px;font-size:18px}
+
+/* sanfona de tamanhos */
+.tam{color:#fff;font-family:Arial,sans-serif;text-transform:none;font-size:18px;line-height:1.4;margin:-12px 0 18px;max-width:620px}
+.tam b{font-family:Bootzy,Arial,sans-serif;font-weight:400;text-transform:uppercase;color:var(--rosa)}
+.acc{display:flex;flex-direction:column;gap:12px}
+.it{background:var(--rosa);border:0;border-radius:26px;overflow:hidden;transition:transform .25s}
+.it:hover{transform:translateY(-3px)}
+.hd{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;font-family:Bootzy,Arial,sans-serif;font-size:34px;text-transform:uppercase}
+.hd em{font-style:normal;font-family:Arial,sans-serif;text-transform:none;font-size:15px;margin-left:10px;opacity:.75;vertical-align:middle}
+.it.open .hd em{display:none}
+.hd:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.hd i{width:16px;height:16px;border-right:4px solid var(--verm);border-bottom:4px solid var(--verm);transform:rotate(45deg);transition:transform .3s;margin-top:-6px}
+.it.open .hd i{transform:rotate(-135deg);margin-top:6px}
+.it.open{background:var(--rosa)}
+.pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.it.open .pn{grid-template-rows:1fr}
+.in2{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px}
+.it.open .in2{padding:0 24px 24px}
+.in2>div{padding:18px;border:3px dashed var(--preto);display:flex;flex-direction:column;gap:6px}
+.in2 small{font-size:18px}
+.in2 b{font-weight:400;font-size:42px;line-height:1}
+.pv,.pr{background:#fff;color:var(--preto);border-radius:20px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.pv:hover,.pr:hover{background:var(--verm);color:#fff;transform:translateY(-3px)}
+body{position:relative}
+.modal{position:absolute;left:0;top:0;width:100%;height:100%;min-height:560px;z-index:100;display:none;background:rgba(20,20,20,.72)}
+.modal.on{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mbox{position:absolute;left:0;right:0;margin:0 auto;top:var(--t,120px);width:min(480px,calc(100% - 2*var(--m)));background:#fff;border:3px dashed var(--preto);border-radius:26px;padding:44px 28px 34px;text-align:center}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.mbox h3{font-size:clamp(28px,6vw,40px);font-weight:400;line-height:1.1}
+.mbox p{font-family:Arial,sans-serif;text-transform:none;font-size:16px;margin-top:12px;color:#444}
+.mbox .btn{margin-top:24px;font-size:20px}
+.mx{all:unset;cursor:pointer;position:absolute;top:8px;right:10px;font-size:34px;line-height:1;padding:6px 12px;font-family:Arial,sans-serif}
+@media(max-width:480px){.in2{grid-template-columns:1fr}.hd{font-size:28px}.hd em{display:block;margin:4px 0 0;font-size:13px}.in2 b{font-size:36px}}
+/* dinamismo */
+.pill.on{background:var(--preto);color:#fff}
+.marquee{background:var(--rosa);border-top:3px solid var(--preto);border-bottom:3px solid var(--preto);overflow:hidden;white-space:nowrap;padding:14px 0}
+.marquee .trk{display:inline-flex;animation:mq 70s linear infinite}
+.marquee span{font-size:clamp(18px,3vw,26px);padding-right:34px}
+.marquee i{font-style:normal;color:var(--verm);padding-right:34px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.estrela{animation:flut 5s ease-in-out infinite}
+@keyframes flut{0%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-14px) rotate(20deg) scale(1.15)}}
+.hero .foto{will-change:background-position}
+.faixa h1,.faixa p,.faixa .btn{animation:subir .9s cubic-bezier(.2,.7,.2,1) both}
+.faixa p{animation-delay:.15s}.faixa .btn{animation-delay:.3s}
+@keyframes subir{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.faixa .btn{animation:subir .9s .3s cubic-bezier(.2,.7,.2,1) both,pulsa 2.6s 1.5s ease-in-out infinite}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(244,189,213,.7)}50%{box-shadow:0 0 0 16px rgba(244,189,213,0)}}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.galeria img{transition:transform .35s ease,box-shadow .35s ease}
+.galeria img:hover{transform:rotate(-1.5deg) scale(1.04);box-shadow:8px 8px 0 var(--rosa);position:relative;z-index:2}
+.rc{transition:transform .25s ease,box-shadow .25s ease}
+.rc:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 16px 30px rgba(20,20,20,.3),6px 6px 0 var(--rosa)}
+.plano,.ex,.cx{transition:transform .25s ease}
+.plano:hover,.ex:hover,.cx:hover{transform:translateY(-5px)}
+.ex:hover .preco{background:var(--verm);color:#fff}
+.linha{transition:padding .2s ease}
+.linha:hover{padding-left:10px}
+.chips span{transition:transform .2s ease,background .2s}
+.chips span:hover{transform:scale(1.08) rotate(-2deg);background:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media(max-width:620px){
+  html{scroll-padding-top:104px}
+  .car{height:calc(clamp(340px,60vh,480px) + 44px)}
+  .sb{width:40px;height:40px;top:calc(50% - 20px)}
+  nav .in{flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 16px;overflow:visible}
+  nav .in .pill:first-child,nav .in .pill:last-child{margin:0}
+  .pill{padding:6px 12px;font-size:12px}
+  .logofix{width:60px;bottom:10px;left:10px}
+  .mbox{padding:40px 18px 28px}
+  .marquee span{font-size:17px}
+}
+@media(max-width:760px){
+  section{padding:52px 0}
+  .galeria{gap:6px}
+  .galeria img{border-width:3px}
+  .regras,.planos,.pag{grid-template-columns:1fr}
+  .extras{grid-template-columns:1fr 1fr}
+  .faixa{padding:84px var(--m) 64px}
+  section{padding:60px 0}
+}
+@media(max-width:420px){.extras{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="pill" href="#trabalhos">Trabalhos</a>
+  <a class="pill" href="#regras">Antes de agendar</a>
+  <a class="pill" href="#valores">Valores</a>
+  <a class="pill" href="#pagamento">Pagamento e endereço</a>
+</div></nav>
+
+<header class="hero" id="topo">
+  <div class="car" id="car" role="region" aria-label="Fotos do studio e trabalhos">
+    <div class="tr" id="tr"><div class="sl wall" role="img" aria-label="Logo By Gabs Nails pintada na parede do studio"></div></div>
+    <button class="sb ant" id="sant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="sb prox" id="sprox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="faixa">
+    <svg class="estrela" style="left:12%;top:40px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+    <svg class="estrela" style="right:12%;top:60px;animation-delay:-2s;width:24px;height:24px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+    <h1 class="ad"><span class="ni">C</span>atálogo</h1>
+    <p>Serviços, valores e regras do studio</p>
+    <a class="btn" href="https://wa.me/5513991491819" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="trk" id="trk"></div></div>
+
+<section id="trabalhos" class="cinza"><div class="wrap">
+  <h2 class="ad"><span class="ni">A</span>lguns trabalhos</h2>
+  <div class="galeria">
+    <img src="unhas1.jpg" alt="Unhas feitas no studio" loading="lazy">
+    <img src="unhas2.jpg" alt="Unhas feitas no studio" loading="lazy">
+    <img src="unhas3.jpg" alt="Unhas feitas no studio" loading="lazy">
+  </div>
+  <div class="centro"><a class="btn rosa" href="https://www.instagram.com/bygabsnails/" target="_blank" rel="noopener">Ver mais no Instagram</a></div>
+</div></section>
+
+<section id="regras" class="cimento"><div class="wrap">
+  <h2 class="ad" style="color:#fff"><span class="ni">A</span>ntes de agendar</h2>
+  <div class="caixa"><div class="regras" id="lista-regras"></div></div>
+</div></section>
+
+<section id="valores" class="valores"><div class="wrap">
+  <h2 class="ad"><span class="ni">V</span>alores</h2>
+  <div class="acc" id="acc">
+    <div class="it open"><button class="hd" aria-expanded="true"><span>P/M <em>(clique para ver os valores)</em></span><i></i></button>
+      <div class="pn"><div class="in2">
+        <div class="pv"><small>Aplicação</small><b>R$ 170</b></div>
+        <div class="pr"><small>Manutenção</small><b>R$ 120</b></div></div></div></div>
+    <div class="it"><button class="hd" aria-expanded="false"><span>G <em>(clique para ver os valores)</em></span><i></i></button>
+      <div class="pn"><div class="in2">
+        <div class="pv"><small>Aplicação</small><b>R$ 180</b></div>
+        <div class="pr"><small>Manutenção</small><b>R$ 130</b></div></div></div></div>
+    <div class="it"><button class="hd" aria-expanded="false"><span>GG <em>(clique para ver os valores)</em></span><i></i></button>
+      <div class="pn"><div class="in2">
+        <div class="pv"><small>Aplicação</small><b>R$ 190</b></div>
+        <div class="pr"><small>Manutenção</small><b>R$ 140</b></div></div></div></div>
+  </div>
+  <div class="extras">
+    <div class="ex"><span>Remoção de alongamento</span><div class="preco">R$ 60</div></div>
+    <div class="ex"><span>Troca de formato</span><div class="preco">R$ 15</div></div>
+    <div class="ex"><span>Reposição de unha na manutenção (unidade)</span><div class="preco">R$ 5</div></div>
+    <div class="ex"><span>Banho de gel</span><div class="preco">R$ 110</div></div>
+    <div class="ex"><span>Reposição de unha fora da manutenção + nail art (unidade)</span><div class="preco">R$ 10</div></div>
+    <div class="ex"><span>Adicional: manutenção de outra profissional</span><div class="preco">R$ 20</div></div>
+  </div>
+  <p class="nota">Alongamento no molde F1. Após 30 dias da última manutenção, vale o valor da aplicação. Nail art é cobrada à parte, conforme complexidade, tempo e material: envie a referência no agendamento para receber o orçamento completo.</p>
+</div></section>
+
+<section id="pagamento" class="vermelho"><div class="wrap">
+  <h2 class="ad"><span class="ni">P</span>agamento e endereço</h2>
+  <div class="pag">
+    <div class="cx"><h3>Formas de pagamento</h3>
+      <div class="chips"><span>Dinheiro</span><span>Pix</span><span>Cartão</span></div>
+      <p class="n">No cartão, vale a taxa da maquininha InfinitePay.</p></div>
+    <div class="cx end"><h3>Endereço</h3>
+      <div class="rua">Rua Argentina, 670</div>
+      <div class="cid">Guilhermina, Praia Grande</div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua+Argentina+670+Guilhermina+Praia+Grande" target="_blank" rel="noopener">Ver no Google Maps</a></div>
+  </div>
+  <div class="cta"><h3 class="ad"><span class="ni">B</span>ora garantir seu horário?</h3>
+    <a class="btn" href="https://wa.me/5513991491819" target="_blank" rel="noopener">Agende pelo WhatsApp</a></div>
+</div></section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox" id="mbox"><button class="mx" id="mx" aria-label="Fechar">×</button><h3 class="ad" id="mt"><span class="ni">D</span>eseja agendar um horário?</h3><p id="mp"></p><a class="btn" href="https://wa.me/5513991491819" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div></div>
+
+<a class="logofix" id="logofix" href="#topo" aria-label="Voltar ao topo"><img src="logo.png" alt="By Gabs Nails"></a>
+
+<footer>
+  <a href="https://www.instagram.com/bygabsnails/" target="_blank" rel="noopener">@bygabsnails</a>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+var mq=['Nail art 3D','Molde F1','Banho de gel','Praia Grande','Vila Guilhermina'];var mh='';for(var k=0;k<8;k++)mq.forEach(function(t){mh+='<span>'+t+'</span><i>\u2726</i>'});document.getElementById('trk').innerHTML=mh;
+var check='<svg viewBox="0 0 24 24" fill="none" stroke="#B03029" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M7 12.5l3.5 3.5L17 9"/></svg>';
+var regras=[
+["Sinal de R$ 50,00","O horário só é confirmado após o envio do sinal e do comprovante no WhatsApp do studio."],
+["Tolerância de 15 minutos","Passou desse tempo, o agendamento é cancelado e o sinal não é devolvido. Favor não insistir."],
+["Idade mínima: 15 anos","A responsável vem como acompanhante ou envia um áudio de autorização."],
+["Acompanhantes","O studio comporta 3 pessoas. Só entram acompanhantes de menores, com responsável maior de 18 anos."],
+["Homens héteros cis","Não são permitidos no studio."],
+["Referência de nail art","Elaborada: no dia do agendamento ou até 1 semana antes.<br>Simples: até 2 dias antes."],
+["Unhas limpas","Venha com as unhas limpas e sem esmalte."],
+["Sem crianças","Não é permitido trazer crianças."],
+["Reagendamento","Com menos de 72h, é necessário um novo sinal."],
+["Cancelamento","Com menos de 72h, o sinal não é devolvido."]];
+document.getElementById("lista-regras").innerHTML=regras.map(function(r){return '<div class="rc"><div class="t">'+check+'<span>'+r[0]+'</span></div><p>'+r[1]+'</p></div>'}).join("");
+
+// revelar ao rolar
+var estr=[['trabalhos','v',54,'right:calc(var(--m)*.4);top:-8px'],['trabalhos','r',34,'left:calc(var(--m)*.3);bottom:70px;animation-delay:-2s'],['regras','r',60,'right:calc(var(--m)*.3);top:-14px'],['regras','b',36,'left:calc(var(--m)*.25);top:46%;animation-delay:-1.5s'],['valores','r',58,'right:calc(var(--m)*.4);top:-6px'],['valores','b',32,'left:calc(var(--m)*.3);bottom:120px;animation-delay:-3s'],['pagamento','r',56,'right:calc(var(--m)*.3);top:-10px'],['pagamento','b',34,'left:calc(var(--m)*.25);bottom:40px;animation-delay:-2.5s']];
+estr.forEach(function(e){var w=document.querySelector('#'+e[0]+' .wrap');if(!w)return;var s=document.createElement('span');s.className='st '+e[1];s.setAttribute('style','width:'+e[2]+'px;height:'+e[2]+'px;'+e[3]);s.innerHTML='<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>';w.appendChild(s)});
+document.querySelectorAll('.hd').forEach(function(b){b.addEventListener('click',function(){var it=b.parentNode,abre=!it.classList.contains('open');document.querySelectorAll('.it').forEach(function(o){o.classList.remove('open');o.querySelector('.hd').setAttribute('aria-expanded','false')});if(abre){it.classList.add('open');b.setAttribute('aria-expanded','true')}})});
+var md=document.getElementById('modal');document.getElementById('valores').appendChild(md);
+function fechaM(){md.classList.remove('on')}
+document.querySelectorAll('.pv,.pr').forEach(function(c){c.setAttribute('tabindex','0');c.setAttribute('role','button');function abre(ev){try{abre2(ev)}catch(er){document.querySelector('#valores h2').textContent='ERR '+er.message}}
+function abre2(ev){var t=c.closest('.it').querySelector('.hd span').childNodes[0].textContent.trim();document.getElementById('mp').textContent=c.querySelector('small').textContent+' '+t+': '+c.querySelector('b').textContent;md.classList.add('on');var sr=document.getElementById('valores').getBoundingClientRect(),bx=document.getElementById('mbox'),cy=(ev&&ev.clientY)?ev.clientY:(c.getBoundingClientRect().top+30),y=cy-sr.top-bx.offsetHeight/2;bx.style.setProperty('--t',Math.max(y,90)+'px')}c.addEventListener('click',abre);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre(e)}})});
+addEventListener('keydown',function(e){if(e.key==='Escape')fechaM()});
+document.getElementById('mx').addEventListener('click',fechaM);md.addEventListener('click',function(e){if(e.target===md)fechaM()});
+var alvos=document.querySelectorAll('h2,.galeria img,.centro,.rc,.it,.tam,.ex,.nota,.cx,.cta');
+alvos.forEach(function(e,i){e.classList.add('rv');e.style.setProperty('--d',((i%4)*0.08)+'s')});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});alvos.forEach(function(e){io.observe(e)})}else{alvos.forEach(function(e){e.classList.add('in')})}
+// menu ativo
+var secs=['trabalhos','regras','valores','pagamento'],pills=document.querySelectorAll('nav .pill');
+function marca(){var y=window.scrollY+120,at=-1;secs.forEach(function(s,i){var el=document.getElementById(s);if(el&&el.offsetTop<=y)at=i});pills.forEach(function(p,i){p.classList.toggle('on',i===at)})}
+// parallax da foto
+var foto=null;
+var tr=document.getElementById('tr'),cr=document.getElementById('car'),ci=0,pausa=false,mob=null;
+function monta(){var m=innerWidth<700;if(m===mob)return;mob=m;var g=m?[[1],[2],[3],[4],[5]]:[[1,2,3],[4,5]],h='<div class="sl wall" role="img" aria-label="Logo By Gabs Nails pintada na parede do studio"></div>';g.forEach(function(s){h+='<div class="sl">'+s.map(function(n){return '<img src="f'+n+'.jpg" alt="Unhas feitas no studio">'}).join('')+'</div>'});tr.innerHTML=h;ci=0;vai(0)}
+function vai(n){var t=tr.children.length;ci=(n+t)%t;tr.style.transform='translateX(-'+(ci*100)+'%)'}
+document.getElementById('sant').addEventListener('click',function(){vai(ci-1)});
+document.getElementById('sprox').addEventListener('click',function(){vai(ci+1)});
+monta();addEventListener('resize',monta);
+cr.addEventListener('mouseenter',function(){pausa=true});cr.addEventListener('mouseleave',function(){pausa=false});
+setInterval(function(){if(!pausa&&!document.hidden)vai(ci+1)},2000);
+var lf=document.getElementById('logofix'),hero=document.getElementById('topo');
+function logo(){lf.classList.toggle('on',window.scrollY>hero.offsetHeight-120)}
+function par(){if(foto&&window.scrollY<900)foto.style.backgroundPositionY='calc(46% + '+(window.scrollY*0.12)+'px)'}
+addEventListener('scroll',function(){marca();par();logo()},{passive:true});marca();logo();
+</script>
+</body>
+</html>
